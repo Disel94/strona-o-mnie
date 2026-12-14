@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michał – o mnie</title>
+<meta name="claude:search" content="Osobista strona „o mnie” w stylu ilustrowanego plakatu. Na górze powitanie i rysunek laptopa z rozmową z AI, niżej krótkie bio, etapy nauki vibe codingu, lista projektów i kontakt. Prosta wizytówka, portfolio początkującego twórcy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1020);
+--ink:light-dark(#11131a,#eef0f7);
+--soft:light-dark(#4a4f60,#aab0c4);
+--blue:#2340ff;--blue2:light-dark(#1a2fcc,#1a2aa8);
+--lime:#d4ff3a;--coral:#ff6b4a;
+--card:light-dark(#f2f4ff,#161b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:20px}
+h3{font-size:20px;font-weight:800}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{background:var(--blue);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:20px}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;display:inline-block}
+nav a:hover{background:rgba(255,255,255,.15)}
+header{background:var(--blue);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+header p{font-size:18px;max-width:34em;color:#e3e7ff}
+.tag{display:inline-block;background:var(--lime);color:#11131a;font-weight:600;padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.btn{display:inline-block;margin-top:14px;background:var(--lime);color:#11131a;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:12px}
+.btn.o{background:transparent;color:#fff;border:2px solid #fff;margin-left:8px}
+svg.art{width:100%;height:auto;display:block}
+@media(max-width:780px){header .in{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+header .note{color:#c4ccff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about p{font-size:17px;max-width:62ch;margin:0 0 14px}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:var(--card);border-radius:16px;padding:20px 22px}
+.fact span{display:block;font-size:14px;color:var(--soft)}
+.fact strong{font-family:Archivo,sans-serif;font-size:22px}
+@media(max-width:780px){.about{grid-template-columns:minmax(0,1fr)}}
+.path{background:var(--blue2);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;counter-reset:s}
+.step{position:relative;padding:58px 18px 0 0}
+.step::before{content:"";position:absolute;top:18px;left:0;right:0;height:4px;background:rgba(255,255,255,.3)}
+.step::after{content:"";position:absolute;top:8px;left:0;width:24px;height:24px;border-radius:50%;background:var(--blue2);border:4px solid rgba(255,255,255,.5)}
+.step.done::before{background:var(--lime)}
+.step.done::after{background:var(--lime);border-color:var(--lime)}
+.step.now::after{background:var(--coral);border-color:#fff}
+.step p{color:#dfe4ff;margin:8px 0 0}
+.step small{display:block;color:var(--lime);font-weight:600;margin-bottom:4px}
+.step.now small{color:#ffb5a3}
+@media(max-width:780px){.steps{grid-template-columns:minmax(0,1fr)}.step{padding:0 0 26px 46px}.step::before{top:0;bottom:0;left:10px;right:auto;width:4px;height:auto}.step::after{top:0}}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.p.hot{background:var(--lime);color:#11131a}
+.p em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft)}
+.p.hot em{color:#3b4a00}
+.p p{margin:0}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--lime);color:#11131a}
+.contact .in{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{background:#11131a;color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:600}
+.contact .note{color:#3b4a00}
+footer{background:#11131a;color:#aab0c4;padding:22px max(5vw,16px);font-size:14px}
+@keyframes blink{50%{opacity:0}}
+.cur{animation:blink 1s steps(1) infinite}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><b>Michał</b>
+<ul><li><a href="#o-mnie">O mnie</a></li><li><a href="#nauka">Nauka</a></li><li><a href="#projekty">Projekty</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div></nav>
+
+<header class="band"><div class="in">
+<div>
+<span class="tag">Uczę się vibe codingu</span>
+<h1>Cześć, jestem Michał</h1>
+<p>Zaczynam przygodę z budowaniem rzeczy razem z AI. Opisuję pomysł słowami, a AI pomaga mi zamienić go w działającą stronę, narzędzie albo aplikację. Ta strona jest moim pierwszym projektem.</p>
+<a class="btn" href="#projekty">Zobacz projekty</a><a class="btn o" href="#kontakt">Napisz do mnie</a>
+</div>
+<svg class="art" viewBox="0 0 560 420" role="img" aria-label="Laptop na biurku, na ekranie rozmowa z AI i kod strony">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a56ff"/><stop offset="1" stop-color="#1a2fcc"/></linearGradient>
+  <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2140"/><stop offset="1" stop-color="#0e1226"/></linearGradient>
+  <linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ebf2"/><stop offset="1" stop-color="#b9bed0"/></linearGradient>
+ </defs>
+ <circle cx="455" cy="90" r="70" fill="#3d58ff"/>
+ <circle cx="455" cy="90" r="44" fill="#d4ff3a" opacity=".9"/>
+ <rect x="0" y="330" width="560" height="90" rx="6" fill="#16238f"/>
+ <rect x="0" y="330" width="560" height="10" fill="#2a3bd6"/>
+ <ellipse cx="280" cy="352" rx="220" ry="14" fill="#0d1670" opacity=".7"/>
+ <path d="M110 70 h340 a14 14 0 0 1 14 14 v232 h-368 v-232 a14 14 0 0 1 14 -14z" fill="#2b2f40"/>
+ <rect x="112" y="84" width="336" height="222" rx="4" fill="url(#sc)"/>
+ <rect x="112" y="84" width="336" height="22" fill="#262c4a"/>
+ <circle cx="126" cy="95" r="4" fill="#ff6b4a"/><circle cx="140" cy="95" r="4" fill="#ffc44a"/><circle cx="154" cy="95" r="4" fill="#d4ff3a"/>
+ <rect x="128" y="120" width="180" height="40" rx="12" fill="#3a4170"/>
+ <rect x="140" y="132" width="120" height="6" rx="3" fill="#cfd5ff"/>
+ <rect x="140" y="144" width="80" height="6" rx="3" fill="#cfd5ff"/>
+ <rect x="232" y="172" width="200" height="56" rx="12" fill="#d4ff3a"/>
+ <rect x="246" y="184" width="150" height="6" rx="3" fill="#2a3500"/>
+ <rect x="246" y="196" width="170" height="6" rx="3" fill="#2a3500"/>
+ <rect x="246" y="208" width="96" height="6" rx="3" fill="#2a3500"/>
+ <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+  <text x="128" y="254" fill="#ff8f75">&lt;h1&gt;</text><text x="166" y="254" fill="#eef0f7">Cześć!</text><text x="216" y="254" fill="#ff8f75">&lt;/h1&gt;</text>
+  <text x="128" y="276" fill="#8fa2ff">color:</text><text x="180" y="276" fill="#d4ff3a">#2340ff</text>
+  <rect class="cur" x="246" y="265" width="8" height="15" fill="#d4ff3a"/>
+ </g>
+ <path d="M60 316 h440 l34 20 a6 6 0 0 1 -4 6 h-500 a6 6 0 0 1 -4 -6z" fill="url(#al)"/>
+ <rect x="240" y="318" width="80" height="6" rx="3" fill="#9aa0b5"/>
+ <path d="M60 342 h440 l30 0 v4 h-500 v-4z" fill="#8a90a6"/>
+ <g transform="translate(40 240)">
+  <path d="M8 60 h44 l-6 56 h-32z" fill="#ff6b4a"/>
+  <path d="M14 116 h32 l-2 6 h-28z" fill="#c94a2e"/>
+  <path d="M52 72 q22 4 14 26 q-6 10 -18 8" fill="none" stroke="#ff6b4a" stroke-width="7"/>
+  <path d="M20 46 q6 -10 0 -20 M34 46 q6 -10 0 -20" stroke="#cfd5ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(486 236)">
+  <path d="M6 94 h44 l-6 28 h-32z" fill="#eef0f7"/>
+  <path d="M28 94 q-24 -30 -14 -70 q18 30 14 70z" fill="#5fd38a"/>
+  <path d="M28 94 q20 -36 6 -80 q-16 40 -6 80z" fill="#3fb46c"/>
+ </g>
+</svg>
+</div>
+<p class="note in">Tekst na stronie jest przykładowy. Uzupełnimy go razem o prawdziwe informacje o Tobie.</p>
+</header>
+
+<section id="o-mnie" class="band"><div class="in about">
+<div>
+<h2>Kilka słów o mnie</h2>
+<p>Do tej pory używałem AI głównie do drobnych rzeczy. Teraz chcę pójść krok dalej i nauczyć się z nim budować: strony, małe narzędzia i własne projekty.</p>
+<p>Nie jestem programistą, ale nie muszę nim być, żeby zacząć. Uczę się małymi krokami, rozumiejąc, co robię i dlaczego.</p>
+</div>
+<div class="facts">
+<div class="fact"><span>Czym się zajmuję</span><strong>Do uzupełnienia</strong></div>
+<div class="fact"><span>Co mnie kręci</span><strong>AI, nowe technologie i do uzupełnienia</strong></div>
+<div class="fact"><span>Cel na teraz</span><strong>Zbudować kilka własnych projektów z AI</strong></div>
+</div>
+</div></section>
+
+<section id="nauka" class="band path"><div class="in">
+<h2>Moja droga z vibe codingiem</h2>
+<div class="steps">
+<div class="step done"><small>Zrobione</small><h3>Start</h3><p>Założyłem projekt, w którym zbieram całą naukę.</p></div>
+<div class="step now"><small>Teraz</small><h3>Pierwsza strona</h3><p>Ta wizytówka, zbudowana w HTML i CSS razem z AI.</p></div>
+<div class="step"><small>Dalej</small><h3>Małe narzędzie</h3><p>Coś, co rozwiązuje mój codzienny problem.</p></div>
+<div class="step"><small>Później</small><h3>Własna aplikacja</h3><p>Większy projekt, który mogę komuś pokazać.</p></div>
+</div>
+</div></section>
+
+<section id="projekty" class="band"><div class="in">
+<h2>Projekty</h2>
+<div class="proj">
+<div class="p hot"><em>Projekt 1 · gotowy</em><h3>Strona o mnie</h3><p>Ta strona. Opisałem, czego chcę, a AI napisało kod HTML i CSS.</p></div>
+<div class="p"><em>Projekt 2 · wkrótce</em><h3>Miejsce na kolejny pomysł</h3><p>Tu pojawi się następna rzecz, którą zbuduję.</p></div>
+<div class="p"><em>Projekt 3 · wkrótce</em><h3>Miejsce na kolejny pomysł</h3><p>Każdy nowy projekt dopiszemy jako kolejną kartę.</p></div>
+</div>
+</div></section>
+
+<section id="kontakt" class="band contact"><div class="in">
+<div><h2>Odezwij się</h2><p>Chętnie pogadam o AI, nauce i nowych pomysłach.</p></div>
+<div class="links">
+<a href="#kontakt">E-mail: do uzupełnienia</a>
+<a href="#kontakt">LinkedIn: do uzupełnienia</a>
+<a href="#kontakt">Instagram: do uzupełnienia</a>
+</div>
+</div>
+<p class="note in">Linki zamienimy na prawdziwe, gdy mi je podasz.</p>
+</section>
+
+<footer><div class="in">Michał · strona zbudowana z pomocą AI, 2026</div></footer>
+
+</body>
+</html>
